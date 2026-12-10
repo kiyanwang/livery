@@ -185,7 +185,7 @@ export function generateForRecipe(recipe, { primary, locks = [], moods = [], aud
   return palette;
 }
 
-function tagMatch(recipe, brief) {
+export function tagMatch(recipe, brief) {
   const total = brief.moods.length + brief.audiences.length;
   if (!total) return 0.5;
   const hits = recipe.moods.filter((m) => brief.moods.includes(m)).length

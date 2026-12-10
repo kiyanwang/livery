@@ -76,3 +76,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--text-3); margin: 0 0 10px; font-weight: 500;
 }
+
+/* ─── Brief ─── */
+.locks { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.lock {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px;
+}
+.lock.random { margin-bottom: 10px; border-style: dashed; }
+.lock .chip { width: 22px; height: 22px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+.lock .hex { font-family: var(--mono); font-size: 12px; }
+.badge {
+  font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-2); background: var(--bg-3); border-radius: 3px; padding: 2px 5px;
+}
+.icon {
+  width: 22px; height: 22px; display: grid; place-items: center; padding: 0;
+  background: none; border: 1px solid transparent; border-radius: 4px; color: var(--text-3); cursor: pointer;
+}
+.icon:hover:not(:disabled) { color: var(--text); border-color: var(--line-2); }
+.icon:disabled { opacity: 0.3; cursor: default; }
+.add-lock { display: flex; gap: 6px; align-items: center; }
+.add-lock input[type="color"] {
+  width: 30px; height: 30px; padding: 0; border: 1px solid var(--line-2); border-radius: 6px; background: none; cursor: pointer;
+}
+.add-lock input[type="text"], .field-input {
+  flex: 1; min-width: 0; height: 30px; padding: 0 8px; font-family: var(--mono); font-size: 12px;
+  background: var(--bg); border: 1px solid var(--line-2); border-radius: 6px;
+}
+.error { color: var(--bad); font-size: 11.5px; margin: 6px 0 0; }
+.btn.wide { width: 100%; justify-content: center; margin-top: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text-2);
+}
+.tag:hover { color: var(--text); }
+.tag.on { background: var(--text); color: var(--bg); border-color: var(--text); }
