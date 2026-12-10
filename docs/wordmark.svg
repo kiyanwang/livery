@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  </defs>
+  <!-- the mark: a fan deck of swatch chips on one pivot; the tall centre chip is the colour you locked -->
+  <g transform="translate(60,-6)">
+    <rect x="168" y="38" width="22" height="80" rx="6" fill="#f43f5e" transform="rotate(-46 179 118)"/>
+    <rect x="168" y="38" width="22" height="80" rx="6" fill="#f59e0b" transform="rotate(-23 179 118)"/>
+    <rect x="168" y="38" width="22" height="80" rx="6" fill="#6366f1" transform="rotate(46 179 118)"/>
+    <rect x="168" y="38" width="22" height="80" rx="6" fill="#0ea5e9" transform="rotate(23 179 118)"/>
+    <rect x="165" y="24" width="28" height="104" rx="7" fill="#14b8a6"/>
+    <rect x="172.5" y="42" width="13" height="10" rx="2" fill="#0b0c0e" fill-opacity="0.85"/>
+    <path d="M175.5 42 v-3.5 a3.5 3.5 0 0 1 7 0 v3.5" fill="none" stroke="#0b0c0e" stroke-opacity="0.85" stroke-width="2.2"/>
+    <circle cx="179" cy="116" r="4" fill="#0b0c0e" fill-opacity="0.85"/>
+  </g>
+  <text x="322" y="99" font-size="72" font-weight="700" fill="url(#brand)" letter-spacing="-1">livery</text>
+  <rect x="190" y="137" width="380" height="1.5" fill="url(#brand)"/>
+  <text x="380" y="160" font-size="11" font-weight="500" fill="#14b8a6" text-anchor="middle" letter-spacing="6" word-spacing="14">BRAND PALETTES FROM ONE COLOUR</text>
+</svg>
