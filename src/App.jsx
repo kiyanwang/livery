@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import TopBar from './components/TopBar';
 import BriefPanel from './components/BriefPanel';
 import PaletteGrid from './components/PaletteGrid';
+import Inspector from './components/Inspector';
 import { useLivery } from './state/useLivery';
 import { PAIRING_BY_ID, loadPairing, onFontError } from './lib/fonts';
 
@@ -38,7 +39,10 @@ export default function App() {
             sampleCopy={state.sampleCopy} surface={state.surface} actions={actions} />
         </section>
         <section className="pane inspector" aria-label="Inspector">
-          {fontsOffline && <p className="note offline">Fonts offline — showing system fallback</p>}
+          {selected ? (
+            <Inspector palette={selected} pairingId={pairingFor(selected).id} sampleCopy={state.sampleCopy}
+              surface={state.surface} fontsOffline={fontsOffline} actions={actions} />
+          ) : fontsOffline && <p className="note offline">Fonts offline — showing system fallback</p>}
         </section>
       </div>
     </div>
