@@ -2,14 +2,14 @@ import ContrastGrid from './ContrastGrid';
 import TintScales from './TintScales';
 import { PAIRINGS } from '../lib/fonts';
 
-export default function Inspector({ palette, pairingId, sampleCopy, surface, fontsOffline, actions }) {
+export default function Inspector({ palette, pairingId, sampleCopy, surface, fontsOffline, canSave = true, actions }) {
   return (
     <>
       <div className="section insp-title">
         <h2 className="section-h">Selected</h2>
         <div className="insp-name">{palette.name}</div>
         <div className="insp-actions">
-          <button type="button" className="btn" onClick={() => actions.savePalette?.(palette)}>Save</button>
+          {canSave && <button type="button" className="btn" onClick={() => actions.savePalette(palette)}>Save</button>}
           <button type="button" className="btn" onClick={actions.openExport}>Export…</button>
         </div>
       </div>

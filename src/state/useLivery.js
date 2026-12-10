@@ -6,6 +6,7 @@ import { DIRECTIONS } from '../lib/recipes/directions';
 import { normalizeHex } from '../lib/color';
 import { newSeed, deriveSeed } from '../lib/random';
 import { encodeHash, decodeHash } from '../lib/urlState';
+import { loadSaved, writeSaved } from '../lib/storage';
 
 export const MAX_LOCKS = 3;
 export const DEFAULT_COPY = {
@@ -29,6 +30,8 @@ function initialState() {
     surface: 'light',
     view: 'generate',
     exportOpen: false,
+    saved: loadSaved(),
+    openSavedId: null,
   };
 }
 
@@ -49,6 +52,9 @@ function reducer(state, action) {
     case 'set': return { ...state, ...action.patch };
     case 'setFont': return { ...state, fontOverrides: { ...state.fontOverrides, [action.id]: action.pairing } };
     case 'setSampleCopy': return { ...state, sampleCopy: { ...state.sampleCopy, ...action.copy } };
+    case 'setSaved': return { ...state, saved: action.saved };
+    case 'useBrief':
+      return { ...state, brief: action.brief, seed: action.seed, history: {}, shuffles: {}, view: 'generate', selectedId: null };
     default: return state;
   }
 }
@@ -83,6 +89,8 @@ export function useLivery() {
 
   const palettes = state.tab === 'directions' ? results.directions : results.harmonies;
   const selected = palettes.find((p) => p.id === state.selectedId) || palettes[0] || null;
+  const openSaved = state.saved.find((s) => s.id === state.openSavedId) || state.saved[0] || null;
+  const setSaved = (saved) => { writeSaved(saved); dispatch({ type: 'setSaved', saved }); };
 
   const actions = {
     addLock(input) {
@@ -114,7 +122,22 @@ export function useLivery() {
     setView(view) { dispatch({ type: 'set', patch: { view } }); },
     openExport() { dispatch({ type: 'set', patch: { exportOpen: true } }); },
     closeExport() { dispatch({ type: 'set', patch: { exportOpen: false } }); },
+    savePalette(palette, pairing = palette.pairing) {
+      const entry = {
+        id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+        name: palette.name, savedAt: Date.now(), colors: { ...palette.colors }, pairing,
+        description: palette.description, recipeId: palette.recipeId, brief: state.brief, seed: state.seed,
+      };
+      setSaved([entry, ...state.saved]);
+    },
+    renameSaved(id, name) { setSaved(state.saved.map((s) => (s.id === id ? { ...s, name } : s))); },
+    deleteSaved(id) { setSaved(state.saved.filter((s) => s.id !== id)); },
+    openSaved(id) { dispatch({ type: 'set', patch: { openSavedId: id } }); },
+    useSavedBrief(id) {
+      const s = state.saved.find((x) => x.id === id);
+      if (s) dispatch({ type: 'useBrief', brief: s.brief, seed: s.seed });
+    },
   };
 
-  return { state, results, palettes, selected, actions };
+  return { state, results, palettes, selected, openSaved, actions };
 }
