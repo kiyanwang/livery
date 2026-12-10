@@ -79,7 +79,7 @@ export const DIRECTIONS = [
       light: role(abs(70, 95), [0.93, 0.96], [0.01, 0.025]),
     },
     template: [
-      'A near-black {dark} and a deep {secondary} let the {primary} glow like a jewel.',
+      'A {dark} base and a {secondary} let the {primary} glow like a jewel.',
       'A touch of {accent} adds polish without shouting, and it lands as {mood} for {audience}.',
       'Try the dark surface: the {light} works best as text on dark backgrounds.',
     ],
@@ -124,7 +124,7 @@ export const DIRECTIONS = [
       light: role(rel(-10, 10), [0.97, 0.99], [0.003, 0.012]),
     },
     template: [
-      'Everything here is a shade of the {primary}: a deep {secondary}, a pale {accent} and quiet near-neutrals.',
+      'Everything here is a shade of the {primary}: a darker {secondary}, a lighter {accent} and quiet near-neutrals.',
       'It feels {mood} and assured, a safe system for {audience}.',
       'Hierarchy comes from lightness, so keep the {primary} for actions.',
     ],

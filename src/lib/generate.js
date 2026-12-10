@@ -6,6 +6,7 @@ import { createRng, rangeIn, deriveSeed } from './random';
 import { MOOD_TARGETS } from './tags';
 import { HARMONIES } from './recipes/harmonies';
 import { DIRECTIONS } from './recipes/directions';
+import { describe } from './describe';
 
 export const CANDIDATES = 200;
 export const ROLES = ['primary', 'secondary', 'accent', 'dark', 'light'];
@@ -148,10 +149,8 @@ function buildCandidates(recipe, assignment, primaryHue, seed, chromaScale) {
   return out;
 }
 
-/**
- * @returns {import('./types').Palette} description is filled in by describe (Task 6)
- */
-export function generateForRecipe(recipe, { primary, locks = [], moods = [], seed, previous = null }) {
+/** @returns {import('./types').Palette} */
+export function generateForRecipe(recipe, { primary, locks = [], moods = [], audiences = [], seed, previous = null }) {
   const lockList = locks.length ? [primary, ...locks.slice(1)] : [primary];
   const { assignment, penalty, bent } = placeLocks(recipe, lockList);
   const primaryHue = hexToOklch(primary).h;
@@ -169,7 +168,7 @@ export function generateForRecipe(recipe, { primary, locks = [], moods = [], see
   const best = pick(1, true) || pick(0.5, true) || pick(0.5, false);
 
   const locked = locks.length ? ROLES.filter((r) => assignment[r]) : [];
-  return {
+  const palette = {
     id: recipe.id,
     recipeId: recipe.id,
     kind: recipe.kind,
@@ -182,6 +181,8 @@ export function generateForRecipe(recipe, { primary, locks = [], moods = [], see
     note: recipe.kind === 'harmony' && bent ? BENT_NOTE : null,
     pairing: recipe.pairing,
   };
+  palette.description = describe(palette, recipe, { moods, audiences });
+  return palette;
 }
 
 function tagMatch(recipe, brief) {
@@ -220,7 +221,8 @@ function rankDirections(scored, hasTags) {
 export function generateAll(brief, seed, history = {}) {
   const primary = brief.locks[0] || randomPrimary(createRng(deriveSeed(seed, 'primary')));
   const opts = (recipe) => ({
-    primary, locks: brief.locks, moods: brief.moods, seed, previous: history[recipe.id] || null,
+    primary, locks: brief.locks, moods: brief.moods, audiences: brief.audiences, seed,
+    previous: history[recipe.id] || null,
   });
   const harmonies = HARMONIES.map((r) => generateForRecipe(r, opts(r)));
   const scored = DIRECTIONS.map((r) => {

@@ -19,7 +19,7 @@ export const HARMONIES = [
   harmony('complementary', 'Complementary', 'montserrat-open-sans',
     { secondary: chroma(rel(170, 190)), accent: chroma(rel(-10, 10), [0.82, 0.9]) },
     ['The {secondary} sits opposite the {primary} on the colour wheel, which gives the strongest possible contrast.',
-      'Use one as the hero and the other in small doses; the pale {accent} softens the pairing.']),
+      'Use one as the hero and the other in small doses; the lighter {accent} softens the pairing.']),
   harmony('split-complementary', 'Split-complementary', 'syne-inter',
     { secondary: chroma(rel(140, 160)), accent: chroma(rel(200, 220)) },
     ['Instead of the direct opposite, the {secondary} and {accent} sit either side of it, so the {primary} gets contrast with less tension.',
@@ -41,6 +41,6 @@ export const HARMONIES = [
       secondary: chroma(rel(-8, 8), [0.3, 0.42]),
       accent: chroma(rel(-8, 8), [0.8, 0.88]),
     },
-    ['Every colour is a lighter or darker version of the {primary}, from the deep {secondary} to the pale {accent}.',
+    ['Every colour is a lighter or darker version of the {primary}, from the darker {secondary} to the lighter {accent}.',
       'It is quiet, consistent and easy to get right; hierarchy comes from lightness rather than hue.']),
 ];
