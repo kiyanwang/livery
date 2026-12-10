@@ -1,5 +1,6 @@
 // Saved palettes live in localStorage. Hex values are the source of truth.
 import { normalizeHex } from './color';
+import { MOODS, AUDIENCES } from './tags';
 
 export const STORAGE_KEY = 'livery.saved.v1';
 const ROLES = ['primary', 'secondary', 'accent', 'dark', 'light'];
@@ -19,7 +20,28 @@ export function loadSaved() {
     console.warn('livery: saved palettes were not a list and were ignored');
     return [];
   }
-  return raw.filter(valid);
+  return raw.filter(valid).map(repair);
+}
+
+const list = (v) => (Array.isArray(v) ? v : []);
+
+/** Fill in or clean anything else so a damaged entry can't break the UI. */
+function repair(e) {
+  const brief = e.brief && typeof e.brief === 'object' ? e.brief : {};
+  return {
+    ...e,
+    name: typeof e.name === 'string' && e.name.trim() ? e.name : 'Untitled palette',
+    savedAt: Number.isFinite(e.savedAt) ? e.savedAt : 0,
+    pairing: typeof e.pairing === 'string' ? e.pairing : 'inter-inter',
+    description: typeof e.description === 'string' ? e.description : '',
+    recipeId: typeof e.recipeId === 'string' ? e.recipeId : '',
+    seed: Number.isInteger(e.seed) && e.seed >= 0 ? e.seed : 0,
+    brief: {
+      locks: [...new Set(list(brief.locks).map(normalizeHex).filter(Boolean))].slice(0, 3),
+      moods: list(brief.moods).filter((m) => MOODS.includes(m)),
+      audiences: list(brief.audiences).filter((a) => AUDIENCES.includes(a)),
+    },
+  };
 }
 
 export function writeSaved(list) {

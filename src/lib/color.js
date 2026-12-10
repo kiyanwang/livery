@@ -36,6 +36,14 @@ export function contrastRatio(hexA, hexB) {
   return wcagContrast(hexA, hexB);
 }
 
+/** Badge for a contrast ratio: AAA ≥ 7, AA ≥ 4.5, AA Large ≥ 3, otherwise Fail. */
+export function contrastBadge(ratio) {
+  if (ratio >= 7) return 'AAA';
+  if (ratio >= 4.5) return 'AA';
+  if (ratio >= 3) return 'AA Large';
+  return 'Fail';
+}
+
 export function deltaE(hexA, hexB) {
   return oklabDistance(hexA, hexB);
 }

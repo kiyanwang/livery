@@ -3,7 +3,7 @@ import { contrastRatio } from '../lib/color';
 
 const ROLE_LABELS = { primary: 'Primary', secondary: 'Secondary', accent: 'Accent', dark: 'Dark', light: 'Light' };
 
-export default function Swatch({ hex, role, locked, onLock }) {
+export default function Swatch({ hex, role, locked, onLock, canLock = true }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return undefined;
@@ -28,7 +28,8 @@ export default function Swatch({ hex, role, locked, onLock }) {
       {locked ? (
         <span className="swatch-lock on" role="img" aria-label={`${hex} is locked`}>●</span>
       ) : (
-        <button type="button" className="swatch-lock" aria-label={`Lock ${hex}`}
+        <button type="button" className="swatch-lock" aria-label={`Lock ${hex}`} disabled={!canLock}
+          title={canLock ? 'Lock this colour' : 'You can lock up to 3 colours'}
           onClick={(e) => { e.stopPropagation(); onLock(hex); }}>○</button>
       )}
     </div>

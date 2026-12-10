@@ -35,11 +35,11 @@ test('tailwind v3 has DEFAULT and steps', () => {
 
 test('design tokens are valid W3C-shaped JSON', () => {
   const j = JSON.parse(toDesignTokens(palette, fonts));
-  expect(j.color.primary.$value).toBe('#FC7112');
-  expect(j.color.primary.$type).toBe('color');
-  expect(j.color.primary.$extensions.oklch).toMatch(/^oklch\(/);
+  expect(j.color.primary.base.$value).toBe('#FC7112');
+  expect(j.color.primary.base.$type).toBe('color');
+  expect(j.color.primary.base.$extensions['app.livery'].oklch).toMatch(/^oklch\(/);
   expect(j.color.primary['500'].$value).toMatch(/^#/);
-  expect(j.color['neutral-dark'].$value).toBe('#0F172A');
+  expect(j.color['neutral-dark'].base.$value).toBe('#0F172A');
   expect(j.font.heading.$type).toBe('fontFamily');
   expect(j.font.heading.$value[0]).toBe('Sora');
 });

@@ -1,15 +1,8 @@
-import { contrastRatio } from '../lib/color';
+import { contrastRatio, contrastBadge } from '../lib/color';
 import { ROLES } from '../lib/generate';
 
 const LABELS = { primary: 'Pri', secondary: 'Sec', accent: 'Acc', dark: 'Dark', light: 'Light' };
 const level = (ratio, aa, aaa) => (ratio >= aaa ? 'AAA' : ratio >= aa ? 'AA' : 'fail');
-
-export function contrastBadge(ratio) {
-  if (ratio >= 7) return 'AAA';
-  if (ratio >= 4.5) return 'AA';
-  if (ratio >= 3) return 'AA Large';
-  return 'Fail';
-}
 
 export default function ContrastGrid({ colors }) {
   return (

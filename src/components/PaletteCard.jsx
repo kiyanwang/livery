@@ -2,7 +2,7 @@ import Swatch from './Swatch';
 import Specimen from './Specimen';
 import { ROLES } from '../lib/generate';
 
-export default function PaletteCard({ palette, selected, pairing, sampleCopy, surface, onSelect, onShuffle, onLock }) {
+export default function PaletteCard({ palette, selected, pairing, sampleCopy, surface, onSelect, onShuffle, onLock, canLock = true }) {
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <article className={`card${selected ? ' selected' : ''}`} data-testid="palette-card"
@@ -16,7 +16,7 @@ export default function PaletteCard({ palette, selected, pairing, sampleCopy, su
       </header>
       <div className="swatches">
         {ROLES.map((role) => (
-          <Swatch key={role} role={role} hex={palette.colors[role]} locked={palette.locked.includes(role)} onLock={onLock} />
+          <Swatch key={role} role={role} hex={palette.colors[role]} locked={palette.locked.includes(role)} onLock={onLock} canLock={canLock} />
         ))}
       </div>
       <p className="description" data-testid="description">{palette.description}</p>

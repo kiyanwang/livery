@@ -101,6 +101,13 @@ export function useLivery() {
       dispatch({ type: 'setLocks', locks: [...state.brief.locks, hex] });
       return null;
     },
+    lockFromSwatch(hex) {
+      if (!state.brief.locks.length && hex !== results.primary) {
+        dispatch({ type: 'setLocks', locks: [results.primary, hex] });
+        return null;
+      }
+      return actions.addLock(hex);
+    },
     removeLock(i) { dispatch({ type: 'setLocks', locks: state.brief.locks.filter((_, j) => j !== i) }); },
     moveLock(from, to) {
       const locks = [...state.brief.locks];

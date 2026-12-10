@@ -2,7 +2,7 @@ import PaletteCard from './PaletteCard';
 
 const TABS = [['directions', 'Directions'], ['harmonies', 'Harmonies']];
 
-export default function PaletteGrid({ tab, palettes, selectedId, pairingFor, sampleCopy, surface, actions }) {
+export default function PaletteGrid({ tab, palettes, selectedId, pairingFor, sampleCopy, surface, canLock = true, actions }) {
   return (
     <>
       <div className="grid-bar">
@@ -19,7 +19,7 @@ export default function PaletteGrid({ tab, palettes, selectedId, pairingFor, sam
         {palettes.map((p) => (
           <PaletteCard key={p.id} palette={p} selected={p.id === selectedId} pairing={pairingFor(p)}
             sampleCopy={sampleCopy} surface={surface} onSelect={actions.select}
-            onShuffle={actions.shuffleCard} onLock={actions.addLock} />
+            onShuffle={actions.shuffleCard} onLock={actions.lockFromSwatch} canLock={canLock} />
         ))}
       </div>
     </>

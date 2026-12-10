@@ -69,7 +69,8 @@ export function toDesignTokens(palette, fonts) {
   for (const [role, name] of NAMES) {
     const hex = palette.colors[role];
     const { scale } = tintScale(hex);
-    color[name] = { $type: 'color', $value: hex, $extensions: { oklch: oklchString(hex) } };
+    // A group: the base colour and its tints are sibling tokens, so importers keep the tints.
+    color[name] = { base: { $type: 'color', $value: hex, $extensions: { 'app.livery': { oklch: oklchString(hex) } } } };
     STEPS.forEach((s) => { color[name][s] = { $type: 'color', $value: scale[s] }; });
   }
   const font = {

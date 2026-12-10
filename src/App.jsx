@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TopBar from './components/TopBar';
 import BriefPanel from './components/BriefPanel';
 import PaletteGrid from './components/PaletteGrid';
@@ -8,11 +8,13 @@ import SavedView from './components/SavedView';
 import { useLivery } from './state/useLivery';
 import { PAIRING_BY_ID, loadPairing, onFontError } from './lib/fonts';
 
-const TYPING = 'input, textarea, select, button, [contenteditable=""], [contenteditable="true"]';
+// Space types into these, so it never regenerates there.
+const TEXT_ENTRY = 'input:not([type=checkbox]):not([type=color]):not([type=button]):not([type=submit]), textarea, select, [contenteditable=""], [contenteditable="true"]';
 
 export default function App() {
   const { state, results, palettes, selected, openSaved, actions } = useLivery();
   const [fontsOffline, setFontsOffline] = useState(false);
+  const pointerFocus = useRef(false);
   const pairingFor = (p) => PAIRING_BY_ID[state.fontOverrides[p.id] || p.pairing] || PAIRING_BY_ID['inter-inter'];
   const savedView = state.view === 'saved';
   const target = savedView ? openSaved : selected;
@@ -21,15 +23,33 @@ export default function App() {
   useEffect(() => { palettes.forEach((p) => loadPairing(pairingFor(p))); });
 
   useEffect(() => {
+    const onPointer = () => { pointerFocus.current = true; };
+    window.addEventListener('pointerdown', onPointer, true);
+    window.addEventListener('mousedown', onPointer, true);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer, true);
+      window.removeEventListener('mousedown', onPointer, true);
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (e) => {
+      if (e.key !== ' ') pointerFocus.current = false;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
         e.preventDefault();
         if (target) actions.openExport();
         return;
       }
       if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.target instanceof Element && e.target.closest(TYPING)) return;
+      if (state.exportOpen || savedView) return;
+      const el = e.target instanceof Element ? e.target : null;
+      if (el?.closest(TEXT_ENTRY)) return;
+      // A button focused from the keyboard should still be pressed by space.
+      // One focused by a mouse click shouldn't swallow the shortcut.
+      const button = el?.closest('button, [role=button], [role=tab]');
+      if (button && !pointerFocus.current) return;
       e.preventDefault();
+      button?.blur();
       actions.regenerate();
     };
     window.addEventListener('keydown', onKey);
@@ -48,7 +68,8 @@ export default function App() {
             <SavedView saved={state.saved} openId={openSaved?.id} actions={actions} />
           ) : (
             <PaletteGrid tab={state.tab} palettes={palettes} selectedId={selected?.id} pairingFor={pairingFor}
-              sampleCopy={state.sampleCopy} surface={state.surface} actions={actions} />
+              sampleCopy={state.sampleCopy} surface={state.surface} canLock={state.brief.locks.length < 3}
+              actions={actions} />
           )}
         </section>
         <section className="pane inspector" aria-label="Inspector">

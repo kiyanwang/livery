@@ -39,7 +39,7 @@ export default function ExportModal({ palette, fonts, onClose }) {
     a.href = url;
     a.download = `livery-${slug(palette.name)}.${current.ext}`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   return (

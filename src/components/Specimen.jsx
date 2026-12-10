@@ -1,4 +1,4 @@
-import { contrastRatio } from '../lib/color';
+import { contrastRatio, contrastBadge } from '../lib/color';
 import { fontStack } from '../lib/fonts';
 
 export default function Specimen({ colors, pairing, sampleCopy, surface }) {
@@ -6,6 +6,14 @@ export default function Specimen({ colors, pairing, sampleCopy, surface }) {
   const fg = surface === 'dark' ? colors.light : colors.dark;
   const heading = { fontFamily: fontStack(pairing.heading.family), color: fg };
   const body = { fontFamily: fontStack(pairing.body.family), color: fg };
+  const checks = [
+    ['Text', fg, bg],
+    ['Button', buttonInk(colors), colors.primary],
+    ['Card', inkOn(colors.secondary, colors), colors.secondary],
+  ].map(([label, a, b]) => {
+    const ratio = contrastRatio(a, b);
+    return { label, ratio, badge: contrastBadge(ratio) };
+  });
   return (
     <div className="specimen" style={{ background: bg }}>
       <div className="specimen-h" style={heading}>{sampleCopy.heading}</div>
@@ -17,6 +25,14 @@ export default function Specimen({ colors, pairing, sampleCopy, surface }) {
           <strong style={{ fontFamily: heading.fontFamily }}>12k</strong> happy customers
           <i style={{ background: colors.accent }} />
         </span>
+      </div>
+      <div className="specimen-contrast" data-testid="specimen-contrast" style={{ color: fg }}>
+        {checks.map((c) => (
+          <span key={c.label} className={`chip-${c.badge.replace(' ', '-').toLowerCase()}`}
+            title={`${c.label}: ${c.ratio.toFixed(1)}:1 contrast`}>
+            {c.label} {c.ratio.toFixed(1)} <b>{c.badge}</b>
+          </span>
+        ))}
       </div>
     </div>
   );
