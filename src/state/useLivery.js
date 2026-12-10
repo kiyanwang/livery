@@ -87,6 +87,16 @@ export function useLivery() {
     window.history.replaceState(null, '', encodeHash(state.brief, state.seed));
   }, [state.brief, state.seed]);
 
+  // A livery link opened in a tab that already has livery open only changes the hash.
+  useEffect(() => {
+    const onHash = () => {
+      const next = decodeHash(window.location.hash);
+      if (next) dispatch({ type: 'useBrief', brief: next.brief, seed: next.seed });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   const palettes = state.tab === 'directions' ? results.directions : results.harmonies;
   const selected = palettes.find((p) => p.id === state.selectedId) || palettes[0] || null;
   const openSaved = state.saved.find((s) => s.id === state.openSavedId) || state.saved[0] || null;

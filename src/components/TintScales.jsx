@@ -1,6 +1,7 @@
 import { tintScale, STEPS } from '../lib/tints';
 import { contrastRatio } from '../lib/color';
 import { ROLES } from '../lib/generate';
+import { copyText } from '../lib/clipboard';
 
 export default function TintScales({ colors }) {
   return (
@@ -18,7 +19,7 @@ export default function TintScales({ colors }) {
                   data-testid={base ? `tint-${role}-base` : `tint-${role}-${step}`}
                   style={{ background: hex, color: ink }} title={`${role} ${step} · ${hex}`}
                   aria-label={`Copy ${role} ${step} ${hex}`}
-                  onClick={() => navigator.clipboard?.writeText(hex)?.catch?.(() => {})}>
+                  onClick={() => copyText(hex).catch(() => {})}>
                   <span>{step}</span>
                   {base && <span className="sr-only">{hex}</span>}
                 </button>

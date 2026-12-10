@@ -216,3 +216,5 @@ select.field-input { font-family: var(--sans); }
 .specimen-contrast span.chip-fail { opacity: 1; border-style: dashed; }
 .specimen-contrast b { font-weight: 700; }
 .swatch-lock:disabled { cursor: not-allowed; opacity: 0.35; }
+.insp-preview { display: grid; gap: 10px; }
+.insp-preview .specimen-h { font-size: 18px; }

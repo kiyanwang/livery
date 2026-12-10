@@ -1,5 +1,14 @@
 // Colour maths. Generation and scoring work in OKLCH/OKLab; contrast uses WCAG 2.x on sRGB hex.
-import { converter, formatHex, clampChroma, wcagContrast, differenceEuclidean } from 'culori';
+// culori/fn with only the colour spaces used here keeps the bundle small.
+import {
+  useMode as registerMode, modeRgb, modeLrgb, modeOklab, modeOklch,
+  converter, formatHex, clampChroma, wcagContrast, differenceEuclidean,
+} from 'culori/fn';
+
+registerMode(modeRgb);
+registerMode(modeLrgb);
+registerMode(modeOklab);
+registerMode(modeOklch);
 
 const toOklch = converter('oklch');
 const oklabDistance = differenceEuclidean('oklab');

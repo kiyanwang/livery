@@ -1,8 +1,9 @@
 import ContrastGrid from './ContrastGrid';
 import TintScales from './TintScales';
-import { PAIRINGS } from '../lib/fonts';
+import Specimen from './Specimen';
+import { PAIRINGS, PAIRING_BY_ID } from '../lib/fonts';
 
-export default function Inspector({ palette, pairingId, sampleCopy, surface, fontsOffline, canSave = true, actions }) {
+export default function Inspector({ palette, pairingId, sampleCopy, surface, fontsOffline, canSave = true, preview = false, actions }) {
   return (
     <>
       <div className="section insp-title">
@@ -13,6 +14,13 @@ export default function Inspector({ palette, pairingId, sampleCopy, surface, fon
           <button type="button" className="btn" onClick={actions.openExport}>Export…</button>
         </div>
       </div>
+      {preview && (
+        <div className="section insp-preview">
+          {palette.description && <p className="description">{palette.description}</p>}
+          <Specimen colors={palette.colors} pairing={PAIRING_BY_ID[pairingId] || PAIRING_BY_ID['inter-inter']}
+            sampleCopy={sampleCopy} surface={surface} />
+        </div>
+      )}
       <div className="section">
         <h2 className="section-h">Font pairing</h2>
         <select className="field-input" aria-label="Font pairing" value={pairingId}

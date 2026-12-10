@@ -15,7 +15,13 @@ export function encodeHash(brief, seed) {
 /** @returns {{ brief: import('./types').Brief, seed: number } | null} */
 export function decodeHash(hash) {
   if (typeof hash !== 'string') return null;
-  const parts = hash.replace(/^#/, '').split(';');
+  let text = hash.replace(/^#/, '');
+  try {
+    text = decodeURIComponent(text); // chat apps sometimes re-encode ; and ,
+  } catch {
+    return null;
+  }
+  const parts = text.split(';');
   if (parts[0] !== 'v1') return null;
   const fields = Object.fromEntries(parts.slice(1).map((p) => {
     const i = p.indexOf('=');

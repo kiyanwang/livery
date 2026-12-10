@@ -6,7 +6,10 @@ export const STORAGE_KEY = 'livery.saved.v1';
 const ROLES = ['primary', 'secondary', 'accent', 'dark', 'light'];
 
 const valid = (e) => e && typeof e === 'object' && typeof e.id === 'string' && e.colors
-  && ROLES.every((r) => normalizeHex(e.colors[r]) === e.colors[r]);
+  && ROLES.every((r) => normalizeHex(e.colors[r]));
+
+// Entries too damaged to use are kept here and written back untouched, so a save never destroys them.
+let unreadable = [];
 
 export function loadSaved() {
   let raw;
@@ -20,6 +23,8 @@ export function loadSaved() {
     console.warn('livery: saved palettes were not a list and were ignored');
     return [];
   }
+  unreadable = raw.filter((e) => !valid(e));
+  if (unreadable.length) console.warn(`livery: ${unreadable.length} saved palette(s) could not be read and were kept as they are`);
   return raw.filter(valid).map(repair);
 }
 
@@ -30,6 +35,7 @@ function repair(e) {
   const brief = e.brief && typeof e.brief === 'object' ? e.brief : {};
   return {
     ...e,
+    colors: Object.fromEntries(ROLES.map((r) => [r, normalizeHex(e.colors[r])])),
     name: typeof e.name === 'string' && e.name.trim() ? e.name : 'Untitled palette',
     savedAt: Number.isFinite(e.savedAt) ? e.savedAt : 0,
     pairing: typeof e.pairing === 'string' ? e.pairing : 'inter-inter',
@@ -46,7 +52,7 @@ function repair(e) {
 
 export function writeSaved(list) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...list, ...unreadable]));
   } catch {
     console.warn('livery: could not save palettes (storage full or blocked)');
   }

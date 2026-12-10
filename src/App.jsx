@@ -75,7 +75,7 @@ export default function App() {
         <section className="pane inspector" aria-label="Inspector">
           {target ? (
             <Inspector palette={target} pairingId={pairingFor(target).id} sampleCopy={state.sampleCopy}
-              surface={state.surface} fontsOffline={fontsOffline} canSave={!savedView}
+              surface={state.surface} fontsOffline={fontsOffline} canSave={!savedView} preview={savedView}
               actions={{ ...actions, savePalette: (p) => actions.savePalette(p, pairingFor(p).id) }} />
           ) : fontsOffline && <p className="note offline">Fonts offline — showing system fallback</p>}
         </section>

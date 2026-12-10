@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toCss, toTailwindV4, toTailwindV3, toDesignTokens } from '../lib/exporters';
+import { copyText } from '../lib/clipboard';
 
 const FORMATS = [
   { id: 'css', label: 'CSS', ext: 'css' },
@@ -12,7 +13,7 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 export default function ExportModal({ palette, fonts, onClose }) {
   const [format, setFormat] = useState('css');
   const [tints, setTints] = useState(true);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState(null);
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -29,9 +30,8 @@ export default function ExportModal({ palette, fonts, onClose }) {
   const current = FORMATS.find((f) => f.id === format);
 
   const copy = () => {
-    navigator.clipboard?.writeText(output)?.catch?.(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1200);
+    copyText(output).then(() => setCopyStatus('Copied'), () => setCopyStatus('Copy failed'));
+    setTimeout(() => setCopyStatus(null), 1500);
   };
   const download = () => {
     const url = URL.createObjectURL(new Blob([output], { type: 'text/plain' }));
@@ -68,7 +68,7 @@ export default function ExportModal({ palette, fonts, onClose }) {
           <span className="hint">Fonts: {fonts.heading} / {fonts.body} (Google Fonts)</span>
           <span className="spacer" />
           <button type="button" className="btn" onClick={download}>Download</button>
-          <button type="button" className="btn primary" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+          <button type="button" className="btn primary" onClick={copy}>{copyStatus || 'Copy'}</button>
         </footer>
       </div>
     </div>
